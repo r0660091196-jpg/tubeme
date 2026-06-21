@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>YouTube AI Toolkit - Thumbnail Downloader & Generators</title>
+<meta name="description" content="Free YouTube tools: thumbnail downloader, title generator, tags, hashtags and descriptions.">
+<meta name="robots" content="index,follow">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<style>
+body{font-family:Arial;background:#f5f5f5;padding:20px}.box{max-width:800px;margin:auto;background:white;padding:25px;border-radius:15px}input,button{padding:12px;width:100%;margin:8px 0}button{background:red;color:white;border:0;border-radius:8px}img{max-width:100%}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>YouTube AI Toolkit</h1>
+<h2>Thumbnail Downloader</h2>
+<input id="url" placeholder="Paste YouTube URL">
+<button onclick="thumb()">Get Thumbnail</button>
+<div id="result"></div>
+<hr>
+<h2>AI Style Generators</h2>
+<input id="topic" placeholder="Video topic">
+<button onclick="generate()">Generate Title / Tags / Hashtags / Description</button>
+<pre id="ai"></pre>
+</div>
+<script>
+function thumb(){
+let u=document.getElementById('url').value,id='';
+if(u.includes('watch?v=')) id=u.split('watch?v=')[1].split('&')[0];
+else id=u.split('youtu.be/')[1];
+let img='https://img.youtube.com/vi/'+id+'/maxresdefault.jpg';
+document.getElementById('result').innerHTML='<img src="'+img+'"><br><a href="'+img+'" download>Download</a>';
+}
+function generate(){
+let t=document.getElementById('topic').value;
+document.getElementById('ai').textContent=
+'Titles:\n🔥 '+t+' Explained\n🚀 Ultimate Guide To '+t+
+'\n\nTags:\n'+t+', youtube, viral, shorts, creator'+
+'\n\nHashtags:\n#'+t.replaceAll(' ','')+' #YouTube #Shorts'+
+'\n\nDescription:\nDiscover everything about '+t+'. Subscribe for more.';
+}
+</script>
+</body>
+</html>
